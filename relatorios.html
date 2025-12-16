@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Relatórios Financeiros | Nayara Brisola</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA DE CORES (Identidade Visual) --- */
+        :root {
+            --cor-fundo: #f0f8ff; 
+            --cor-principal: #006080; /* Azul Petróleo */
+            --cor-clara: #4cc9f0;     /* Azul Turquesa */
+            --cor-texto: #2c3e50; 
+            --branco: #ffffff;
+            --verde-lucro: #27ae60;
+            --vermelho-apagar: #ff6b6b;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, var(--cor-fundo) 0%, #ffffff 100%) no-repeat fixed;
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMAÇÕES PROFISSIONAIS --- */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 25px rgba(0, 96, 128, 0.05);
+            margin-bottom: 30px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation: slideUpFade 0.8s ease-out;
+        }
+
+        .marca-header {
+            font-family: 'Dancing Script', cursive;
+            color: var(--cor-clara);
+            font-size: 2.2rem;
+            margin: 0;
+        }
+
+        .subtitulo-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--cor-principal);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Botão Voltar */
+        .btn-voltar {
+            position: absolute;
+            top: 25px;
+            left: 20px;
+            text-decoration: none;
+            color: var(--cor-principal);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 96, 128, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.2s;
+            display: flex; align-items: center; gap: 5px;
+            background: white;
+        }
+        .btn-voltar:hover { background-color: var(--cor-fundo); border-color: var(--cor-principal); }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
+        }
+
+        /* --- CARDS DE FATURAMENTO --- */
+        .grid-faturamento {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card-valor {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 96, 128, 0.06);
+            border: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+            
+            /* Animação de Entrada */
+            opacity: 0;
+            animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            transition: transform 0.3s ease;
+        }
+
+        /* Efeito Cascata nos Cards */
+        .card-valor:nth-child(1) { animation-delay: 0.1s; }
+        .card-valor:nth-child(2) { animation-delay: 0.2s; }
+        .card-valor:nth-child(3) { animation-delay: 0.3s; }
+
+        .card-valor:hover { transform: translateY(-5px); }
+
+        /* Card de Destaque (Mês) - Agora Azul/Turquesa Vibrante */
+        .card-valor.destaque {
+            grid-column: span 2; 
+            /* Gradiente da Marca */
+            background: linear-gradient(135deg, var(--cor-principal) 0%, #008fb3 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0, 96, 128, 0.2);
+        }
+
+        /* Efeito de brilho no card destaque */
+        .card-valor.destaque::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 200%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 6s infinite linear;
+        }
+
+        .lbl-valor {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            opacity: 0.7;
+            font-weight: 700;
+        }
+
+        .card-valor.destaque .lbl-valor { opacity: 0.9; color: #e0f7fa; }
+
+        .valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cor-texto);
+        }
+
+        .card-valor.destaque .valor {
+            font-size: 2.8rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        /* --- LISTA DE HISTÓRICO --- */
+        .titulo-lista {
+            font-size: 1.1rem;
+            color: var(--cor-principal);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex; align-items: center; gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eef2f5;
+            opacity: 0;
+            animation: slideUpFade 0.8s ease-out 0.4s forwards;
+        }
+
+        .item-historico {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-left: 5px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            
+            /* Animação de entrada para cada item */
+            opacity: 0;
+            animation: slideUpFade 0.6s ease-out forwards;
+        }
+
+        .item-historico:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 96, 128, 0.08);
+            border-left-color: var(--cor-clara);
+        }
+
+        .info-hist { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+        .data-hist {
+            font-size: 0.75rem;
+            color: #8899a6;
+            font-weight: 600;
+            background: #f4f6f8;
+            padding: 4px 10px;
+            border-radius: 20px;
+            align-self: flex-start;
+            margin-bottom: 4px;
+        }
+
+        .nome-hist { font-weight: 700; color: var(--cor-texto); font-size: 1rem; }
+        .servico-hist { font-size: 0.85rem; color: #666; }
+
+        .direita-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .valor-hist {
+            font-weight: 700;
+            color: var(--verde-lucro);
+            font-size: 1.1rem;
+            background: #eafaf1;
+            padding: 8px 15px;
+            border-radius: 12px;
+            border: 1px solid #d5f5e3;
+        }
+        
+        /* BOTÃO LIXEIRA */
+        .btn-apagar {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: transform 0.2s;
+            opacity: 0.6;
+        }
+        .btn-apagar:hover {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        .vazio {
+            text-align: center; color: #999; margin-top: 40px;
+            background: white; padding: 40px; border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            opacity: 0; animation: zoomIn 0.6s ease-out 0.5s forwards;
+        }
+
+        #loadingMsg {
+            text-align: center; color: var(--cor-principal); font-weight: 600; margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="btn-voltar">❮ Voltar</a>
+        <h1 class="marca-header">Financeiro</h1>
+        <div class="subtitulo-header">Relatório de Faturação</div>
+    </header>
+
+    <div class="container">
+        
+        <div class="grid-faturamento">
+            <div class="card-valor">
+                <div class="lbl-valor">Hoje</div>
+                <div class="valor" id="fatHoje">R$ 0</div>
+            </div>
+            <div class="card-valor">
+                <div class="lbl-valor">Esta Semana</div>
+                <div class="valor" id="fatSemana">R$ 0</div>
+            </div>
+            <div class="card-valor destaque">
+                <div class="lbl-valor">Total do Mês</div>
+                <div class="valor" id="fatMes">R$ 0,00</div>
+            </div>
+        </div>
+
+        <div class="titulo-lista">
+            <span>📜</span> Histórico de Serviços
+        </div>
+        
+        <div id="loadingMsg">Carregando histórico...</div>
+        <div id="listaHistorico"></div>
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        // ADICIONEI: deleteDoc e doc para poder apagar
+        import { getFirestore, collection, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Configuração do Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyCLkHAL6V4xwfuLJbRYhnZcIAWRo6D2c1M",
+            authDomain: "agendanayara-e900b.firebaseapp.com",
+            projectId: "agendanayara-e900b",
+            storageBucket: "agendanayara-e900b.firebasestorage.app",
+            messagingSenderId: "306081027760",
+            appId: "1:306081027760:web:0cbdac4448e2672069cd75"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Iniciar ao carregar
+        window.onload = function() {
+            calcularRelatorios();
+        };
+
+        // --- FUNÇÃO DE APAGAR ---
+        window.deletarRegistro = async function(idRegistro) {
+            if (confirm("Tem certeza que deseja APAGAR este registro? O valor será removido do relatório.")) {
+                try {
+                    // Apaga do Firestore
+                    await deleteDoc(doc(db, "agendamentos", idRegistro));
+                    
+                    alert("Registro apagado com sucesso!");
+                    // Recarrega a tela para atualizar os valores
+                    calcularRelatorios();
+                    
+                } catch (error) {
+                    console.error("Erro ao apagar:", error);
+                    alert("Erro ao apagar. Tente novamente.");
+                }
+            }
+        };
+
+        async function calcularRelatorios() {
+            const loading = document.getElementById('loadingMsg');
+            const listaHTML = document.getElementById('listaHistorico');
+            
+            let todos = [];
+            
+            try {
+                // Busca dados do Firestore
+                const querySnapshot = await getDocs(collection(db, "agendamentos"));
+                querySnapshot.forEach((doc) => {
+                    // IMPORTANTE: Agora guardamos o ID do documento também
+                    todos.push({ id: doc.id, ...doc.data() });
+                });
+                
+                loading.style.display = 'none'; // Esconde loading
+                
+            } catch (error) {
+                console.error("Erro ao buscar dados:", error);
+                loading.innerText = "Erro ao carregar dados. Verifique a conexão.";
+                return;
+            }
+
+            // Filtra apenas os concluídos
+            const concluidos = todos.filter(item => item.status === 'concluido');
+            
+            // Ordena do mais recente
+            concluidos.sort((a, b) => {
+                const d1 = a.dataConclusao ? new Date(a.dataConclusao) : new Date();
+                const d2 = b.dataConclusao ? new Date(b.dataConclusao) : new Date();
+                return d2 - d1;
+            });
+
+            let totalHoje = 0;
+            let totalSemana = 0;
+            let totalMes = 0;
+
+            const hoje = new Date();
+            const mesAtual = hoje.getMonth();
+            const anoAtual = hoje.getFullYear();
+            const diaHojeStr = formatarData(hoje); 
+
+            listaHTML.innerHTML = "";
+
+            if (concluidos.length === 0) {
+                listaHTML.innerHTML = '<div class="vazio">Ainda não existem serviços concluídos para apresentar.</div>';
+            }
+
+            let delayAnimacao = 0.5;
+
+            concluidos.forEach(item => {
+                let precoLimpo = String(item.preco).replace('R$', '').replace(',', '.').trim();
+                const valor = parseFloat(precoLimpo);
+                
+                if (!isNaN(valor)) {
+                    const partesData = item.data.split('/');
+                    const dataItem = new Date(partesData[2], partesData[1]-1, partesData[0]);
+
+                    // Cálculos
+                    if (dataItem.getMonth() === mesAtual && dataItem.getFullYear() === anoAtual) {
+                        totalMes += valor;
+                    }
+                    if (item.data === diaHojeStr) {
+                        totalHoje += valor;
+                    }
+                    const diffTime = Math.abs(hoje - dataItem);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                    if (diffDays <= 7 && diffDays >= 0) {
+                        totalSemana += valor;
+                    }
+
+                    // HTML do Item com Botão de Lixeira
+                    listaHTML.innerHTML += `
+                        <div class="item-historico" style="animation-delay: ${delayAnimacao}s">
+                            <div class="info-hist">
+                                <span class="data-hist">${item.data} às ${item.hora}</span>
+                                <span class="nome-hist">${item.cliente}</span>
+                                <span class="servico-hist">${item.servico}</span>
+                            </div>
+                            
+                            <div class="direita-item">
+                                <div class="valor-hist">+ R$ ${valor.toFixed(2).replace('.', ',')}</div>
+                                <button class="btn-apagar" onclick="deletarRegistro('${item.id}')" title="Apagar Registro">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    delayAnimacao += 0.1; 
+                }
+            });
+
+            // Atualiza Cards
+            document.getElementById('fatHoje').innerText = `R$ ${totalHoje.toFixed(2).replace('.', ',')}`;
+            document.getElementById('fatSemana').innerText = `R$ ${totalSemana.toFixed(2).replace('.', ',')}`;
+            document.getElementById('fatMes').innerText = `R$ ${totalMes.toFixed(2).replace('.', ',')}`;
+        }
+
+        function formatarData(data) {
+            const d = String(data.getDate()).padStart(2, '0');
+            const m = String(data.getMonth() + 1).padStart(2, '0');
+            const a = data.getFullYear();
+            return `${d}/${m}/${a}`;
+        }
+    </script>
+
+</body>
+</html>

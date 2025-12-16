@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Painel Profissional | Nayara Brisola</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA DE CORES --- */
+        :root {
+            --cor-fundo: #f0f8ff; 
+            --cor-principal: #006080; /* Azul Petróleo */
+            --cor-clara: #4cc9f0;     /* Azul Turquesa */
+            --cor-texto: #2c3e50; 
+            --branco: #ffffff;
+            --verde-wpp: #25D366;
+            --cinza-btn: #dfe6e9;
+        }
+
+        html, body {
+            height: 100%; 
+            margin: 0; padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--cor-fundo) 0%, #ffffff 100%) no-repeat fixed;
+            color: var(--cor-texto);
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMAÇÕES AVANÇADAS --- */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; opacity: 0; }
+            20% { left: 100%; opacity: 0.3; }
+            100% { left: 100%; opacity: 0; }
+        }
+
+        /* --- TELA DE LOGIN --- */
+        #telaLogin {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(180deg, var(--cor-fundo) 0%, #ffffff 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 2000;
+            animation: slideUpFade 0.8s ease-out;
+        }
+
+        .logo-login {
+            font-family: 'Dancing Script', cursive; color: var(--cor-clara);
+            font-size: 3.5rem; margin-bottom: 10px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .box-login {
+            background: var(--branco); padding: 40px 30px; border-radius: 25px;
+            text-align: center; width: 85%; max-width: 350px;
+            box-shadow: 0 15px 35px rgba(0, 96, 128, 0.1);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .input-login {
+            width: 100%; padding: 15px; margin-bottom: 20px;
+            border: 1px solid #ddd; border-radius: 50px;
+            font-size: 1rem; box-sizing: border-box; outline: none; text-align: center; background-color: #f9f9f9;
+            transition: all 0.3s;
+        }
+        .input-login:focus { border-color: var(--cor-clara); background-color: white; box-shadow: 0 0 0 4px rgba(76, 201, 240, 0.1); }
+
+        .btn-entrar {
+            width: 100%; padding: 15px;
+            background: linear-gradient(90deg, var(--cor-principal) 0%, #008fb3 100%);
+            color: white; border: none; border-radius: 50px;
+            font-size: 1rem; font-weight: bold; cursor: pointer; text-transform: uppercase;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-entrar:active { transform: scale(0.95); }
+
+        /* --- PAINEL PRINCIPAL --- */
+        #painelAdmin { display: none; padding-bottom: 40px; }
+
+        header {
+            background: rgba(255, 255, 255, 0.9); padding: 20px; text-align: center;
+            border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 25px rgba(0, 96, 128, 0.05); margin-bottom: 30px; position: relative;
+            backdrop-filter: blur(10px);
+            animation: slideUpFade 0.8s ease-out;
+        }
+
+        .marca-header { font-family: 'Dancing Script', cursive; color: var(--cor-clara); font-size: 2.2rem; margin: 0; }
+        .subtitulo-header { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 3px; color: var(--cor-principal); font-weight: 600; margin-top: 5px; }
+
+        .btn-sair {
+            position: absolute; top: 20px; right: 20px;
+            background: none; border: 1px solid #e74c3c; color: #e74c3c;
+            padding: 5px 15px; border-radius: 20px; font-weight: 600; cursor: pointer; font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .btn-sair:hover { background-color: #e74c3c; color: white; }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- BOTÃO RELATÓRIOS --- */
+        .btn-relatorios {
+            display: block; width: 100%; padding: 16px; margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--cor-principal) 0%, #008fb3 100%);
+            color: white; text-align: center; text-decoration: none;
+            border-radius: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;
+            box-shadow: 0 8px 20px rgba(0, 96, 128, 0.25);
+            position: relative; overflow: hidden;
+            animation: slideUpFade 0.8s ease-out 0.2s backwards;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-relatorios::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+        .btn-relatorios:active { transform: scale(0.97); }
+        .btn-relatorios:hover { box-shadow: 0 10px 25px rgba(0, 96, 128, 0.35); transform: translateY(-2px); }
+
+        /* --- SEÇÕES (Cards Brancos) --- */
+        .secao-box {
+            background: var(--branco); border-radius: 20px; padding: 25px;
+            margin-bottom: 25px; box-shadow: 0 5px 20px rgba(0, 96, 128, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0; animation: slideUpFade 0.8s ease-out forwards;
+        }
+        .secao-box:nth-of-type(1) { animation-delay: 0.3s; }
+        .secao-box:nth-of-type(2) { animation-delay: 0.4s; }
+        .secao-box:nth-of-type(3) { animation-delay: 0.5s; }
+        .secao-box:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 96, 128, 0.1); }
+
+        .titulo-secao {
+            color: var(--cor-principal); font-size: 1.1rem; font-weight: 700;
+            margin-bottom: 20px; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        /* --- NOVO: ESTILO PARA PREÇOS --- */
+        .grid-precos { display: grid; gap: 15px; }
+        .item-preco { display: flex; justify-content: space-between; align-items: center; }
+        .item-preco label { font-size: 0.9rem; color: #555; font-weight: 600; }
+        .input-valor { 
+            width: 100px; padding: 10px; border: 1px solid #ddd; 
+            border-radius: 10px; text-align: center; font-weight: bold; 
+            color: var(--cor-principal); outline: none;
+        }
+        .input-valor:focus { border-color: var(--cor-clara); }
+        .btn-salvar-precos { 
+            width: 100%; margin-top: 15px; padding: 12px; 
+            background: var(--verde-wpp); color: white; border: none; 
+            border-radius: 50px; font-weight: bold; cursor: pointer; 
+            text-transform: uppercase; transition: transform 0.2s;
+        }
+        .btn-salvar-precos:active { transform: scale(0.95); }
+
+        /* CONFIGURAÇÃO HORÁRIO */
+        .grid-config { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .campo label { font-size: 0.8rem; color: #888; display: block; margin-bottom: 5px; font-weight: 600; }
+        .campo select { 
+            width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; 
+            background: #fcfcfc; outline: none; transition: border 0.3s;
+        }
+        .campo select:focus { border-color: var(--cor-clara); background: white; }
+
+        .btn-salvar-config { 
+            width: 100%; margin-top: 20px; padding: 12px; 
+            background: transparent; color: var(--cor-principal); 
+            border: 2px solid var(--cor-principal); border-radius: 50px; 
+            font-weight: bold; cursor: pointer; transition: all 0.3s; text-transform: uppercase; font-size: 0.8rem;
+        }
+        .btn-salvar-config:hover { background-color: var(--cor-principal); color: white; }
+
+        /* CALENDÁRIO */
+        .calendario-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .mes-titulo { font-weight: 700; color: var(--cor-principal); font-size: 1.1rem; text-transform: capitalize; }
+        .btn-mes { background: none; border: none; color: var(--cor-clara); font-size: 1.5rem; cursor: pointer; padding: 0 10px; transition: transform 0.2s; }
+        .btn-mes:active { transform: scale(0.8); }
+        
+        .dias-semana { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.75rem; color: #888; margin-bottom: 10px; font-weight: 600; }
+        .grid-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+        
+        .dia {
+            aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border-radius: 50%; font-size: 0.9rem; cursor: pointer; position: relative;
+            transition: all 0.2s;
+        }
+        .dia:hover { background-color: #e0f7fa; color: var(--cor-principal); }
+        .dia.selecionado { background-color: var(--cor-principal); color: white; transform: scale(1.1); box-shadow: 0 4px 10px rgba(0, 96, 128, 0.3); }
+        .dia.hoje { border: 2px solid var(--cor-clara); font-weight: bold; color: var(--cor-clara); }
+        
+        .marcador-agenda {
+            width: 5px; height: 5px; background-color: var(--cor-clara);
+            border-radius: 50%; position: absolute; bottom: 5px;
+        }
+        .dia.selecionado .marcador-agenda { background-color: white; }
+
+        /* CARDS DE CLIENTE */
+        .card-cliente {
+            border-left: 5px solid var(--cor-principal); background: #fff;
+            border-radius: 12px; padding: 20px; margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid #f5f5f5;
+            transition: transform 0.2s;
+        }
+        .card-cliente:hover { transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+
+        .hora-tag { background-color: #e0f7fa; color: var(--cor-principal); padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 700; display: inline-block; margin-bottom: 10px; }
+        .nome-cliente { font-size: 1.1rem; font-weight: 700; color: var(--cor-texto); margin-bottom: 5px; }
+        .servico-cliente { color: #666; font-size: 0.9rem; margin-bottom: 15px; display: flex; justify-content: space-between; }
+        
+        .acoes-card { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-acao {
+            flex: 1; padding: 12px; text-align: center; text-decoration: none;
+            border-radius: 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none;
+            display: flex; justify-content: center; align-items: center; gap: 5px;
+            transition: transform 0.2s, filter 0.2s;
+        }
+        .btn-acao:active { transform: scale(0.96); }
+
+        .btn-wpp { background-color: var(--verde-wpp); color: white; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2); }
+        .btn-concluir { background-color: var(--cinza-btn); color: #555; }
+        .btn-concluir:hover { background-color: #d1d8dd; }
+        
+        .vazio-msg { text-align: center; color: #999; padding: 30px; font-style: italic; border: 2px dashed #eee; border-radius: 15px; }
+        
+        .destaque-data { color: var(--cor-clara); font-weight: bold; }
+        
+        /* Loading */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.8); z-index: 3000;
+            display: none; justify-content: center; align-items: center; font-weight: bold; color: var(--cor-principal);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loading" class="loading-overlay">Carregando dados...</div>
+
+    <div id="telaLogin">
+        <div class="logo-login">Nayara Brisola</div>
+        <div class="box-login">
+            <div style="margin-bottom: 20px; color: var(--cor-principal); font-weight:600; text-transform:uppercase; font-size:0.9rem; letter-spacing:1px;">Acesso Profissional</div>
+            <input type="password" id="senhaInput" class="input-login" placeholder="Sua senha">
+            <button class="btn-entrar" onclick="fazerLogin()">Entrar</button>
+        </div>
+    </div>
+
+    <div id="painelAdmin">
+        <header>
+            <button class="btn-sair" onclick="location.reload()">Sair</button>
+            <h1 class="marca-header">Nayara Brisola</h1>
+            <div class="subtitulo-header">Painel de Controle</div>
+        </header>
+
+        <div class="container">
+
+            <a href="relatorios.html" class="btn-relatorios">
+                📊 Ver Relatório Financeiro
+            </a>
+
+            <div class="secao-box" style="border: 2px solid #e0f7fa;">
+                <div class="titulo-secao">💰 Gerenciar Preços (R$)</div>
+                
+                <div class="grid-precos">
+                    <div class="item-preco">
+                        <label>Volume Brasileiro</label>
+                        <input type="number" id="precoVolume" class="input-valor" placeholder="00.00">
+                    </div>
+                    <div class="item-preco">
+                        <label>Design Sobrancelha</label>
+                        <input type="number" id="precoDesign" class="input-valor" placeholder="00.00">
+                    </div>
+                    <div class="item-preco">
+                        <label>Design com Henna</label>
+                        <input type="number" id="precoHenna" class="input-valor" placeholder="00.00">
+                    </div>
+                </div>
+
+                <button class="btn-salvar-precos" onclick="salvarPrecos()">Salvar Novos Valores</button>
+            </div>
+            <div class="secao-box"> 
+                <div class="titulo-secao">⚙️ Configurar: <span id="lblDataConfig" class="destaque-data">Hoje</span></div>
+                
+                <input type="hidden" id="dataSelecionadaHidden">
+
+                <div class="grid-config">
+                    <div class="campo">
+                        <label>Abertura:</label>
+                        <select id="horaInicio"></select>
+                    </div>
+                    <div class="campo">
+                        <label>Fechamento:</label>
+                        <select id="horaFim"></select>
+                    </div>
+                </div>
+                <button class="btn-salvar-config" onclick="salvarConfigDoDia()">Salvar para esta data</button>
+            </div>
+
+            <div class="secao-box">
+                <div class="titulo-secao">📅 Agenda Visual</div>
+                
+                <div class="calendario-header">
+                    <button class="btn-mes" onclick="mudarMes(-1)">❮</button>
+                    <span class="mes-titulo" id="mesAno">Dezembro 2025</span>
+                    <button class="btn-mes" onclick="mudarMes(1)">❯</button>
+                </div>
+
+                <div class="dias-semana">
+                    <div>D</div><div>S</div><div>T</div><div>Q</div><div>Q</div><div>S</div><div>S</div>
+                </div>
+                
+                <div class="grid-dias" id="diasCalendario"></div>
+            </div>
+
+            <div class="secao-box">
+                <div class="titulo-secao">📝 Pendentes em <span id="dataSelecionadaDisplay">Hoje</span></div>
+                <div id="listaAgendamentos">
+                    <div class="vazio-msg">Selecione um dia no calendário.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Suas configurações
+        const firebaseConfig = {
+            apiKey: "AIzaSyCLkHAL6V4xwfuLJbRYhnZcIAWRo6D2c1M",
+            authDomain: "agendanayara-e900b.firebaseapp.com",
+            projectId: "agendanayara-e900b",
+            storageBucket: "agendanayara-e900b.firebasestorage.app",
+            messagingSenderId: "306081027760",
+            appId: "1:306081027760:web:0cbdac4448e2672069cd75"
+        };
+
+        // Inicializa Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Variáveis Globais de Estado
+        let listaAgendamentosGlobal = [];
+        let configHorariosGlobal = {};
+
+        const SENHA_CORRETA = "nayara123"; 
+        
+        let dataAtual = new Date();
+        let anoAtual = dataAtual.getFullYear();
+        let mesAtual = dataAtual.getMonth();
+        const nomeMeses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
+        // --- FUNÇÕES EXPOSTAS NO WINDOW (NECESSÁRIO POR CAUSA DO MODULE) ---
+        
+        window.fazerLogin = function() {
+            const senha = document.getElementById('senhaInput').value;
+            if (senha === SENHA_CORRETA) {
+                document.getElementById('telaLogin').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('telaLogin').style.display = 'none';
+                    document.getElementById('painelAdmin').style.display = 'block';
+                    iniciarSistema();
+                }, 500);
+            } else {
+                alert("Senha incorreta!");
+            }
+        }
+
+        // ============================================
+        // NOVAS FUNÇÕES: GERENCIAR PREÇOS
+        // ============================================
+        
+        async function carregarPrecos() {
+            try {
+                // Busca o documento 'tabela_precos' na coleção 'configuracoes_gerais'
+                const docRef = doc(db, "configuracoes_gerais", "tabela_precos");
+                const docSnap = await getDoc(docRef);
+                
+                if (docSnap.exists()) {
+                    const dados = docSnap.data();
+                    if(dados.volume) document.getElementById('precoVolume').value = dados.volume;
+                    if(dados.design) document.getElementById('precoDesign').value = dados.design;
+                    if(dados.henna) document.getElementById('precoHenna').value = dados.henna;
+                } else {
+                    // Valores padrão se ainda não existir nada salvo
+                    document.getElementById('precoVolume').value = 80;
+                    document.getElementById('precoDesign').value = 20;
+                    document.getElementById('precoHenna').value = 35;
+                }
+            } catch (error) {
+                console.error("Erro ao carregar preços:", error);
+            }
+        }
+
+        window.salvarPrecos = async function() {
+            const vol = parseFloat(document.getElementById('precoVolume').value);
+            const des = parseFloat(document.getElementById('precoDesign').value);
+            const hen = parseFloat(document.getElementById('precoHenna').value);
+
+            if(!vol || !des || !hen) {
+                alert("Preencha todos os valores corretamente!");
+                return;
+            }
+
+            mostrarLoading(true);
+            try {
+                // Salva no Firebase
+                await setDoc(doc(db, "configuracoes_gerais", "tabela_precos"), {
+                    volume: vol,
+                    design: des,
+                    henna: hen
+                });
+                alert("✅ Preços atualizados com sucesso!");
+            } catch(e) {
+                console.error(e);
+                alert("Erro ao salvar preços. Tente novamente.");
+            }
+            mostrarLoading(false);
+        }
+        // ============================================
+
+        window.mudarMes = function(dir) {
+            mesAtual += dir;
+            if (mesAtual < 0) { mesAtual = 11; anoAtual--; } 
+            else if (mesAtual > 11) { mesAtual = 0; anoAtual++; }
+            renderizarCalendario(mesAtual, anoAtual);
+        }
+
+        window.selecionarDia = function(el, dia, mes, ano) {
+            if(el) {
+                document.querySelectorAll('.dia').forEach(d => d.classList.remove('selecionado'));
+                el.classList.add('selecionado');
+            }
+
+            const diaFmt = String(dia).padStart(2, '0');
+            const mesFmt = String(mes + 1).padStart(2, '0');
+            const dataCompleta = `${diaFmt}/${mesFmt}/${ano}`;
+
+            document.getElementById('dataSelecionadaDisplay').innerText = dataCompleta;
+            document.getElementById('lblDataConfig').innerText = dataCompleta;
+            document.getElementById('dataSelecionadaHidden').value = dataCompleta;
+
+            carregarListaAgendamentos(dataCompleta);
+            carregarConfigDoDia(dataCompleta);
+        }
+
+        window.salvarConfigDoDia = async function() {
+            const dataSelecionada = document.getElementById('dataSelecionadaHidden').value;
+            
+            if(!dataSelecionada) { alert("Selecione um dia primeiro!"); return; }
+
+            const i = parseInt(document.getElementById('horaInicio').value);
+            const f = parseInt(document.getElementById('horaFim').value);
+            
+            if (i >= f) { alert("Horário inválido!"); return; }
+
+            mostrarLoading(true);
+            
+            try {
+                const docId = dataSelecionada.replace(/\//g, '-');
+                await setDoc(doc(db, "configuracoes_dias", docId), {
+                    inicio: i, fim: f, data: dataSelecionada
+                });
+                
+                configHorariosGlobal[dataSelecionada] = { inicio: i, fim: f };
+                alert(`Horário para ${dataSelecionada} atualizado!`);
+
+            } catch (error) {
+                console.error("Erro config: ", error);
+                alert("Erro ao salvar.");
+            }
+            
+            mostrarLoading(false);
+        }
+
+        window.concluirAtendimento = async function(firestoreId) {
+            if (confirm("Confirmar que este serviço foi realizado?")) {
+                mostrarLoading(true);
+                try {
+                    await updateDoc(doc(db, "agendamentos", firestoreId), {
+                        status: 'concluido',
+                        dataConclusao: new Date().toISOString()
+                    });
+
+                    await buscarDadosDoFirebase();
+                    const dataAtualDisplay = document.getElementById('dataSelecionadaDisplay').innerText;
+                    carregarListaAgendamentos(dataAtualDisplay);
+                    renderizarCalendario(mesAtual, anoAtual);
+
+                } catch (error) { console.error("Erro: ", error); alert("Erro ao atualizar."); }
+                mostrarLoading(false);
+            }
+        }
+
+        window.enviarMensagemWhatsApp = function(firestoreId) {
+            let item = listaAgendamentosGlobal.find(a => a.firestoreId === firestoreId);
+            if (!item) return;
+
+            const mensagem = `Olá, ${item.cliente}! Confirmando seu agendamento: ${item.servico} dia ${item.data} às ${item.hora}.`;
+
+            if (item.contato) {
+                const numero = item.contato.replace(/\D/g, '');
+                window.open(`https://wa.me/${numero}?text=${mensagem}`, '_blank');
+            } else { alert("Sem contato."); }
+        }
+
+        // --- LÓGICA DO SISTEMA ---
+
+        async function iniciarSistema() {
+            mostrarLoading(true);
+            carregarSelects();
+            carregarPrecos(); // <--- CHAMA A FUNÇÃO DE PREÇOS AQUI
+            await buscarDadosDoFirebase();
+            
+            renderizarCalendario(mesAtual, anoAtual);
+            
+            const hoje = new Date();
+            window.selecionarDia(null, hoje.getDate(), hoje.getMonth(), hoje.getFullYear());
+            mostrarLoading(false);
+        }
+
+        async function buscarDadosDoFirebase() {
+            listaAgendamentosGlobal = [];
+            configHorariosGlobal = {};
+
+            try {
+                const querySnapshot = await getDocs(collection(db, "agendamentos"));
+                querySnapshot.forEach((doc) => {
+                    listaAgendamentosGlobal.push({ ...doc.data(), firestoreId: doc.id });
+                });
+
+                const configSnapshot = await getDocs(collection(db, "configuracoes_dias"));
+                configSnapshot.forEach((doc) => {
+                    const dados = doc.data();
+                    if(dados.data) {
+                        configHorariosGlobal[dados.data] = { inicio: dados.inicio, fim: dados.fim };
+                    }
+                });
+            } catch (error) { console.error("Erro buscar dados: ", error); }
+        }
+
+        function renderizarCalendario(mes, ano) {
+            const primeiroDia = new Date(ano, mes, 1).getDay();
+            const diasNoMes = new Date(ano, mes + 1, 0).getDate();
+            document.getElementById('mesAno').innerText = `${nomeMeses[mes]} ${ano}`;
+            
+            let htmlDias = "";
+            for (let i = 0; i < primeiroDia; i++) { htmlDias += `<div class="dia" style="cursor:default;"></div>`; }
+            
+            for (let dia = 1; dia <= diasNoMes; dia++) {
+                const d = String(dia).padStart(2,'0');
+                const m = String(mes + 1).padStart(2,'0');
+                const dataStr = `${d}/${m}/${ano}`;
+
+                const temAgendamento = listaAgendamentosGlobal.some(item => item.data === dataStr && item.status !== 'concluido');
+                let marcadorHTML = temAgendamento ? `<div class="marcador-agenda"></div>` : '';
+
+                const hoje = new Date();
+                let classeExtra = "";
+                if (dia === hoje.getDate() && mes === hoje.getMonth() && ano === hoje.getFullYear()) {
+                    classeExtra = "hoje";
+                }
+
+                htmlDias += `<div class="dia ${classeExtra}" onclick="selecionarDia(this, ${dia}, ${mes}, ${ano})">${dia} ${marcadorHTML}</div>`;
+            }
+            document.getElementById('diasCalendario').innerHTML = htmlDias;
+        }
+
+        function carregarListaAgendamentos(dataFiltrada) {
+            const lista = document.getElementById('listaAgendamentos');
+            lista.innerHTML = "";
+
+            const agendamentosDia = listaAgendamentosGlobal.filter(item => item.data === dataFiltrada && item.status !== 'concluido');
+            agendamentosDia.sort((a, b) => parseInt(a.hora) - parseInt(b.hora));
+
+            if (agendamentosDia.length === 0) {
+                lista.innerHTML = `<div class="vazio-msg">Nenhum agendamento pendente para este dia.</div>`;
+                return;
+            }
+
+            agendamentosDia.forEach(item => {
+                let duracao = item.duracao || 1;
+                let hFim = parseInt(item.hora) + duracao;
+                let hFimStr = hFim.toString().padStart(2, '0') + ":00";
+                
+                const card = `
+                    <div class="card-cliente">
+                        <div class="hora-tag">⏰ ${item.hora} - ${hFimStr}</div>
+                        <div class="nome-cliente">${item.cliente}</div>
+                        <div class="servico-cliente">
+                            <span>${item.servico}</span>
+                            <span style="color: #27ae60; font-weight: bold;">R$ ${item.preco},00</span>
+                        </div>
+                        <div class="acoes-card">
+                            <a onclick="enviarMensagemWhatsApp('${item.firestoreId}')" class="btn-acao btn-wpp">💬 WhatsApp</a>
+                            <button class="btn-acao btn-concluir" onclick="concluirAtendimento('${item.firestoreId}')">✔️ Concluir</button>
+                        </div>
+                    </div>`;
+                lista.innerHTML += card;
+            });
+        }
+
+        function carregarSelects() {
+            const inicio = document.getElementById('horaInicio');
+            const fim = document.getElementById('horaFim');
+            inicio.innerHTML = ""; fim.innerHTML = "";
+            for(let i=6; i<=22; i++) {
+                let h = i.toString().padStart(2, '0') + ":00";
+                inicio.innerHTML += `<option value="${i}">${h}</option>`;
+                fim.innerHTML += `<option value="${i}">${h}</option>`;
+            }
+        }
+
+        function carregarConfigDoDia(data) {
+            const configDoDia = configHorariosGlobal[data] || { inicio: 9, fim: 18 };
+            document.getElementById('horaInicio').value = configDoDia.inicio;
+            document.getElementById('horaFim').value = configDoDia.fim;
+        }
+
+        function mostrarLoading(ativo) {
+            document.getElementById('loading').style.display = ativo ? 'flex' : 'none';
+        }
+    </script>
+</body>
+</html>
